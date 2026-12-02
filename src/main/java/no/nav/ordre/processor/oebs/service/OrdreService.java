@@ -5,6 +5,7 @@ import lombok.extern.slf4j.Slf4j;
 import no.nav.oebs.ordre.Ordre;
 import no.nav.ordre.processor.oebs.exception.InvalidOrdreException;
 import no.nav.ordre.processor.oebs.repository.ArtikkelJpaRepository;
+import no.nav.ordre.processor.oebs.repository.CreateOrdreProcedure;
 import no.nav.ordre.processor.oebs.repository.OrdreJpaRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,6 +17,7 @@ public class OrdreService {
 
     private final OrdreJpaRepository ordreJpaRepository;
     private final ArtikkelJpaRepository artikkelJpaRepository;
+    private final CreateOrdreProcedure createOrdreProcedure;
 
     @Transactional
     public void createOrdre(Ordre ordre, String correlationid, String systemId) {
@@ -61,6 +63,7 @@ public class OrdreService {
                 ordre.getFerdigstill().toString(),
                 ordre.getForsendelsesInstruksjoner()
                 );
+        createOrdreProcedure.excecuteProcedure(correlationid);
     }
 
 }
